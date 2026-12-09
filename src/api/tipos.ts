@@ -23,9 +23,18 @@ export interface EnderecoPublico {
   uf: string;
 }
 
+/** Contato da filial (RN63): presente só quando a filial tem número. */
+export interface WhatsappPublico {
+  /** Só dígitos, com DDI, sem "+" (pronto para https://wa.me/<numero>). */
+  numero: string;
+  /** Já resolvida pela API (padrão ou a do lojista). */
+  mensagem: string;
+}
+
 export interface FilialPublica {
   nome: string;
   endereco: EnderecoPublico | null;
+  whatsapp?: WhatsappPublico;
 }
 
 export interface PanfletoPublico {
@@ -91,7 +100,7 @@ export interface PaginaPublica {
   /** corPrimaria/corSecundaria seguem no JSON (T4), mas a página usa `aparencia.cores`. */
   lojista: LojistaPublico;
   sePanfleto: boolean;
-  /** Não exibida na página (U9); `nome` só no título da aba. */
+  /** Não exibida na página (U9); `nome` só no título da aba. Exceção: o botão de `whatsapp` (RN63). */
   filial: FilialPublica;
   panfleto: PanfletoPublico | null;
   estrutura: EstruturaPublica;

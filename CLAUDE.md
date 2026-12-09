@@ -25,7 +25,7 @@ Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre
 - Identificadores, comentários e textos em pt-BR (`buscarPagina`, `aoTentarDeNovo`).
 - Named exports. Exceções: `App.tsx` e componentes carregados com `lazy()` (hoje `PanfletoPdf.tsx`).
 - NÃO reordenar, filtrar nem reaplicar a regra `sePanfleto` no cliente: a ordem de categorias/produtos é a do JSON e a exibição decide só por `panfleto != null`; o topo decide só por `aparencia.banner != null` (banner × cabeçalho).
-- A filial (nome/endereço) NÃO aparece no corpo da página (U9); `filial.nome` só no `document.title`.
+- A filial (nome/endereço) NÃO aparece no corpo da página (U9); `filial.nome` só no `document.title`. Exceção: o botão de WhatsApp (RN63) expõe número e mensagem, nunca nome nem endereço.
 - NÃO importar `pdfjs-dist` fora do chunk lazy de `PanfletoPdf`; o build falha se ele entrar no bundle inicial.
 - NÃO usar analytics de terceiros, cookies, `localStorage`/`sessionStorage`, nem colocar segredo em `VITE_*` (vai embutido no bundle). A **contagem de acessos é feita na API** a cada `GET /publico/filiais/:codigo` (RN50): por isso cada carregamento faz **exatamente 1** chamada. NÃO adicionar refetch, polling, prefetch nem chamadas extras a esse endpoint.
 - `?origem=painel` (lojista abrindo pelo painel; o acesso não conta): lido uma vez em `src/origem.ts`, repassado à API como query string (header dispararia preflight) e limpo da barra de endereço com `replaceState`.
@@ -34,7 +34,7 @@ Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre
 ## Onde coisas novas vão
 - Componentes: `src/componentes/PascalCase.tsx`. Demais módulos: kebab-case (`src/hooks/use-*.ts`, `src/formatacao/`, `src/tema/`).
 - Tipos do contrato da API: `src/api/tipos.ts`. Estilos: `src/estilos/global.css`, classes BEM (`bloco__elemento`).
-- Cores do lojista só via as 10 variáveis de `aplicarTema(aparencia.cores)`: `--cor-primaria`, `--cor-secundaria`, `--cor-texto`, `--cor-texto-suave`, `--cor-fundo` (fundoCartao), `--cor-fundo-pagina`, `--cor-neutra`, `--cor-sobre-cor`, `--cor-fundo-banner`, `--cor-categoria`. Cor **exata** como veio da API (sem ajuste de contraste; `corDeTexto` foi removido). NÃO hardcodar cor (nem `#fff`); o mapeamento elemento → variável segue a tabela §4.4 e é conferido em `src/estilos/__tests__/global.test.ts`.
+- Cores do lojista só via as 10 variáveis de `aplicarTema(aparencia.cores)`: `--cor-primaria`, `--cor-secundaria`, `--cor-texto`, `--cor-texto-suave`, `--cor-fundo` (fundoCartao), `--cor-fundo-pagina`, `--cor-neutra`, `--cor-sobre-cor`, `--cor-fundo-banner`, `--cor-categoria`. Cor **exata** como veio da API (sem ajuste de contraste; `corDeTexto` foi removido). Exceção: o botão de WhatsApp usa a cor fixa da marca (`--cor-whatsapp`/`--cor-sobre-whatsapp` no `:root`). NÃO hardcodar cor (nem `#fff`); o mapeamento elemento → variável segue a tabela §4.4 e é conferido em `src/estilos/__tests__/global.test.ts`.
 - Medidas e tipografia espelham a prévia Flutter (`front/packages/core/lib/src/widgets/app_previa_*.dart`); mudou lá → porte aqui.
 - Prefira editar um componente/estado existente (`SemConexao`, `Esqueleto`…) a criar um quase-duplicado.
 

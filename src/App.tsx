@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import type { PaginaPublica } from './api/tipos';
 import { AreaPanfleto } from './componentes/AreaPanfleto';
 import { Banner } from './componentes/Banner';
+import { BotaoWhatsapp, ehWhatsappValido } from './componentes/BotaoWhatsapp';
 import { Cabecalho } from './componentes/Cabecalho';
 import { Esqueleto } from './componentes/Esqueleto';
 import { NaoEncontrada } from './componentes/NaoEncontrada';
@@ -9,7 +10,7 @@ import { PaginaMontada } from './componentes/PaginaMontada';
 import { PanfletoImagem } from './componentes/PanfletoImagem';
 import { SemConexao } from './componentes/SemConexao';
 import { usePagina } from './hooks/use-pagina';
-import { extrairOrigem, limparOrigemDaUrl } from './origem';
+import { extrairOrigem, limparOrigemDaUrl, type Origem } from './origem';
 import { ehInicio, ehPrivacidade, ehTermos, extrairCodigo } from './rota';
 import { aplicarTema } from './tema/aplicar-tema';
 
@@ -21,8 +22,18 @@ const Landing = lazy(() => import('./componentes/Landing'));
 const Privacidade = lazy(() => import('./componentes/Privacidade'));
 const Termos = lazy(() => import('./componentes/Termos'));
 
-function Pagina({ pagina }: { pagina: PaginaPublica }) {
+interface PropsPagina {
+  pagina: PaginaPublica;
+  /** Nunca null aqui: sem código válido o estado é 'nao-encontrada' (usePagina). */
+  codigo: string | null;
+  /** Repassada ao clique do WhatsApp: o do lojista vindo do painel não conta (RN64/RN50). */
+  origem: Origem | undefined;
+}
+
+function Pagina({ pagina, codigo, origem }: PropsPagina) {
   const { lojista, filial, panfleto, aparencia } = pagina;
+  // D9: whatsapp mal formado só esconde o botão; a página segue normal.
+  const whatsapp = codigo !== null && ehWhatsappValido(filial.whatsapp) ? filial.whatsapp : null;
 
   // Antes da pintura: as cores do lojista já aparecem no primeiro quadro.
   useLayoutEffect(() => {
@@ -38,7 +49,7 @@ function Pagina({ pagina }: { pagina: PaginaPublica }) {
       ) : (
         <Cabecalho lojista={lojista} />
       )}
-      <main className="conteudo">
+      <main className={whatsapp ? 'conteudo conteudo--com-whatsapp' : 'conteudo'}>
         {/* A API já aplicou a regra de exibição (plano §4.8, T2): decide só por panfleto != null. */}
         {panfleto === null ? (
           <PaginaMontada
@@ -61,6 +72,8 @@ function Pagina({ pagina }: { pagina: PaginaPublica }) {
           <PanfletoImagem panfleto={panfleto} />
         )}
       </main>
+      {/* Contato da filial (RN63), também com o panfleto em exibição (D8). */}
+      {whatsapp && codigo !== null && <BotaoWhatsapp whatsapp={whatsapp} codigo={codigo} origem={origem} />}
     </>
   );
 }
@@ -79,7 +92,7 @@ function PaginaFilial() {
     case 'sem-conexao':
       return <SemConexao aoTentarDeNovo={tentarDeNovo} />;
     case 'ok':
-      return <Pagina pagina={estado.pagina} />;
+      return <Pagina pagina={estado.pagina} codigo={codigo} origem={origem} />;
   }
 }
 

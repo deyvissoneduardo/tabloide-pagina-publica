@@ -13,6 +13,9 @@
   --cor-sobre-cor: #ffffff;
   --cor-fundo-banner: #1565c0;
   --cor-categoria: #1565c0;
+  /* Fixas: marca do WhatsApp (RN63), não seguem as cores do lojista */
+  --cor-whatsapp: #25d366;
+  --cor-sobre-whatsapp: #ffffff;
   /* Fixa: só o esqueleto */
   --cor-neutra-forte: #d6d6d6;
   --raio: 12px;
@@ -183,6 +186,36 @@ img {
   max-width: var(--largura-maxima);
   margin: 0 auto;
   padding-bottom: 24px;
+}
+
+/* Espaço para o botão flutuante não cobrir o último produto (56 + 16 + folga) */
+.conteudo--com-whatsapp {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Botão flutuante do WhatsApp da filial (RN63): marca fixa, toque de 56 px */
+.botao-whatsapp {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cor-whatsapp);
+  color: var(--cor-sobre-whatsapp);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.24);
+}
+
+.botao-whatsapp:focus-visible {
+  outline-offset: 4px;
+}
+
+.botao-whatsapp__icone {
+  width: 30px;
+  height: 30px;
 }
 
 /* Página montada (AppPreviaCategoria) */

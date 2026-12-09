@@ -1,5 +1,5 @@
 export const POLITICA = {
-  ultimaAtualizacao: '25/11/2026',
+  ultimaAtualizacao: '09/12/2026',
   controlador: {
     nome: 'Deyvisson Eduardo',
     cnpj: '38.381.289/0001-09',
