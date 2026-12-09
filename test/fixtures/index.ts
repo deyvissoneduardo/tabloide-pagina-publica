@@ -6,6 +6,7 @@ import panfletoImagem from './pagina-panfleto-imagem.json';
 import panfletoPdf from './pagina-panfleto-pdf.json';
 import semNomeCategoria from './pagina-sem-nome-categoria.json';
 import vazia from './pagina-vazia.json';
+import whatsapp from './pagina-whatsapp.json';
 
 /** Cópia nova a cada chamada: os testes podem alterar sem vazar entre cenários. */
 const copia = (dados: unknown): PaginaPublica => structuredClone(dados) as PaginaPublica;
@@ -17,6 +18,7 @@ export const paginaVazia = () => copia(vazia);
 export const paginaBannerFoto = () => copia(bannerFoto);
 export const paginaBannerDescricao = () => copia(bannerDescricao);
 export const paginaSemNomeCategoria = () => copia(semNomeCategoria);
+export const paginaWhatsapp = () => copia(whatsapp);
 
 export function respostaJson(dados: unknown, status = 200): Response {
   return new Response(JSON.stringify(dados), {

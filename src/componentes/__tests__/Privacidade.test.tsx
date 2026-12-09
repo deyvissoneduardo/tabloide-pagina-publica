@@ -20,6 +20,7 @@ describe('Funcionalidade: Política de Privacidade (LGPD)', () => {
   it('Cenário: Dado a página, então informa que o consumidor não tem dados guardados nem cookies (RN51)', () => {
     render(<Privacidade />);
     expect(screen.getByText(/não pede cadastro, não usa cookies/)).toBeInTheDocument();
+    expect(screen.getByText(/houve um clique, sem enviar nenhum dado seu/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'gov.br/anpd' })).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getAllByRole('link', { name: /Voltar ao início|Tabloide/ })[0]).toHaveAttribute(
       'href',

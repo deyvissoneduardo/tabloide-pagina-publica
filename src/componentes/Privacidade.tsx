@@ -91,7 +91,8 @@ export default function Privacidade() {
           </li>
           <li>
             <strong>Dados das filiais</strong>: nome, endereço (CEP, logradouro, número, complemento, bairro,
-            cidade e UF) e fuso horário. O endereço não é exibido na página pública;
+            cidade e UF), fuso horário e, opcionalmente, número de WhatsApp e mensagem inicial. O endereço
+            não é exibido na página pública;
           </li>
           <li>
             <strong>Conteúdo publicado</strong>: logotipo, banner, cores, panfletos (imagem ou PDF),
@@ -118,6 +119,16 @@ export default function Privacidade() {
           Para mostrar ao lojista quantas vezes a página da filial foi aberta, registramos apenas uma{' '}
           <strong>contagem</strong> por filial, data e hora. Essa contagem não identifica ninguém e não é um
           dado pessoal.
+        </p>
+        <p>
+          <strong>Contato da loja</strong>: quando a filial tem WhatsApp, a página mostra um botão com o número
+          informado pelo lojista para receber contato.
+        </p>
+        <p>
+          <strong>Contagem de cliques</strong>: ao tocar no botão de WhatsApp, a página avisa nosso servidor que
+          houve um clique, sem enviar nenhum dado seu. Contamos só quantos cliques houve por filial, data e hora.
+          Ao abrir o WhatsApp, você sai do Tabloide Digital e passa a valer a política de privacidade do
+          WhatsApp (Meta).
         </p>
 
         <h3>3.3. Registros técnicos de acesso</h3>
@@ -189,7 +200,7 @@ export default function Privacidade() {
                 </td>
               </tr>
               <tr>
-                <td>Mostrar ao lojista o painel de acessos às suas filiais</td>
+                <td>Mostrar ao lojista o painel de acessos e de cliques no WhatsApp das suas filiais</td>
                 <td>Contagem agregada, sem dado pessoal</td>
                 <td>Não se aplica (não há dado pessoal)</td>
               </tr>
@@ -270,7 +281,8 @@ export default function Privacidade() {
             <strong>Cópias de segurança (backup)</strong>: até 30 dias;
           </li>
           <li>
-            <strong>Contagem de acessos</strong>: sem prazo, por não conter dado pessoal.
+            <strong>Contagem de acessos e de cliques no WhatsApp</strong>: sem prazo, por não conter dado
+            pessoal.
           </li>
         </ul>
       </Secao>

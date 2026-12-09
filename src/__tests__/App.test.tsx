@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { paginaEstrutura, paginaPanfletoImagem, respostaJson } from '../../test/fixtures';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { paginaEstrutura, paginaPanfletoImagem, paginaWhatsapp, respostaJson } from '../../test/fixtures';
 import App from '../App';
 
 function abrir(caminho: string) {
@@ -156,5 +156,76 @@ describe('Funcionalidade: Uma chamada à API por carregamento (RN50)', () => {
     });
 
     expect(fetchFalso).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Funcionalidade: Botão de WhatsApp na página da filial (RN63, RN64)', () => {
+  let fetchFalso: ReturnType<typeof vi.fn>;
+  let beacon: ReturnType<typeof vi.fn>;
+  const LINK = /^https:\/\/wa\.me\/5511987654321\?text=/;
+
+  beforeEach(() => {
+    fetchFalso = vi.fn();
+    vi.stubGlobal('fetch', fetchFalso);
+    beacon = vi.fn().mockReturnValue(true);
+    Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'sendBeacon');
+  });
+
+  it('Cenário: Dado filial sem whatsapp, então nenhum link wa.me', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaEstrutura()));
+    const { container } = abrir('/f/k7Qm2xPa');
+    await screen.findByRole('heading', { level: 1, name: 'Mercado Bom Preço' });
+    expect(container.querySelector('a[href^="https://wa.me"]')).toBeNull();
+    expect(container.querySelector('main')).not.toHaveClass('conteudo--com-whatsapp');
+  });
+
+  it('Cenário: Dado filial com whatsapp, então o botão aparece sem o nome da filial (RN28) e 1 só GET (RN50)', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaWhatsapp()));
+    const { container } = abrir('/f/k7Qm2xPa');
+    const link = await screen.findByRole('link', { name: 'Conversar no WhatsApp' });
+    expect(link.getAttribute('href')).toMatch(LINK);
+    expect(link.getAttribute('aria-label')).not.toContain('Centro');
+    expect(container.querySelector('main')).toHaveClass('conteudo--com-whatsapp');
+
+    await userEvent.click(link);
+
+    expect(beacon).toHaveBeenCalledExactlyOnceWith(
+      `${import.meta.env.VITE_API_URL}/publico/filiais/k7Qm2xPa/cliques-whatsapp`,
+    );
+    expect(fetchFalso).toHaveBeenCalledTimes(1);
+  });
+
+  it('Cenário: Dado "?origem=painel", quando toco no botão, então o beacon leva ?origem=painel mesmo com a URL limpa', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaWhatsapp()));
+    abrir('/f/k7Qm2xPa?origem=painel');
+    const link = await screen.findByRole('link', { name: 'Conversar no WhatsApp' });
+    expect(window.location.search).toBe('');
+    await userEvent.click(link);
+    expect(beacon).toHaveBeenCalledExactlyOnceWith(
+      `${import.meta.env.VITE_API_URL}/publico/filiais/k7Qm2xPa/cliques-whatsapp?origem=painel`,
+    );
+  });
+
+  it('Cenário: Dado o panfleto em exibição, então o botão também aparece (RN44)', async () => {
+    const pagina = paginaPanfletoImagem();
+    pagina.filial.whatsapp = paginaWhatsapp().filial.whatsapp;
+    fetchFalso.mockResolvedValue(respostaJson(pagina));
+    const { container } = abrir('/f/k7Qm2xPa');
+    await waitFor(() => expect(container.querySelector('.panfleto__imagem')).not.toBeNull());
+    expect(screen.getByRole('link', { name: 'Conversar no WhatsApp' }).getAttribute('href')).toMatch(LINK);
+  });
+
+  it('Cenário: Dado número mal formado, então nenhum botão e a página continua funcionando', async () => {
+    const pagina = paginaWhatsapp();
+    pagina.filial.whatsapp = { numero: '+55 11 98765-4321', mensagem: 'Oi' };
+    fetchFalso.mockResolvedValue(respostaJson(pagina));
+    const { container } = abrir('/f/k7Qm2xPa');
+    await screen.findByRole('heading', { level: 1, name: 'Mercado Bom Preço' });
+    expect(container.querySelector('a[href^="https://wa.me"]')).toBeNull();
+    expect(container.querySelector('main')).not.toHaveClass('conteudo--com-whatsapp');
   });
 });
