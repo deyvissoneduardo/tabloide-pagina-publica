@@ -111,11 +111,19 @@ describe('Funcionalidade: Estados da página', () => {
     expect(fetchFalso.mock.calls[0]?.[0]).toBe(`${import.meta.env.VITE_API_URL}/publico/filiais/k7Qm2xPa`);
   });
 
-  it('Cenário: Dado qualquer estado, então não existe <footer>', async () => {
+  it('Cenário: Dado a página da filial, então o rodapé avisa "sem cookies" e liga à Política de Privacidade (LGPD art. 9º)', async () => {
     fetchFalso.mockResolvedValue(respostaJson(paginaEstrutura()));
     const { container } = abrir('/f/k7Qm2xPa');
     await screen.findByRole('heading', { level: 1, name: 'Mercado Bom Preço' });
-    expect(container.querySelector('footer')).toBeNull();
+    const rodape = container.querySelector('footer');
+    expect(rodape).toHaveTextContent('Esta página não usa cookies');
+    expect(screen.getByRole('link', { name: 'Política de Privacidade' })).toHaveAttribute('href', '/privacidade');
+  });
+
+  it('Cenário: Dado o panfleto em exibição, então o rodapé também aparece', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaPanfletoImagem()));
+    abrir('/f/k7Qm2xPa');
+    expect(await screen.findByRole('link', { name: 'Política de Privacidade' })).toHaveAttribute('href', '/privacidade');
   });
 });
 

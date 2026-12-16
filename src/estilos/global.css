@@ -193,6 +193,18 @@ img {
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }
 
+/* Rodapé: link para a Política de Privacidade (LGPD, art. 9º) */
+.rodape {
+  padding: 24px var(--gutter) 0;
+  color: var(--cor-texto-suave);
+  font-size: 12px;
+  text-align: center;
+}
+
+.rodape a {
+  color: inherit;
+}
+
 /* Botão flutuante do WhatsApp da filial (RN63): marca fixa, toque de 56 px */
 .botao-whatsapp {
   position: fixed;

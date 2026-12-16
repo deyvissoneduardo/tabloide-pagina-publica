@@ -71,6 +71,11 @@ function Pagina({ pagina, codigo, origem }: PropsPagina) {
         ) : (
           <PanfletoImagem panfleto={panfleto} />
         )}
+        {/* Transparência (LGPD, art. 9º): a política fica a um toque de quem abre o QR Code.
+            Dentro do <main> para herdar o espaço reservado ao botão de WhatsApp. */}
+        <footer className="rodape">
+          Esta página não usa cookies · <a href="/privacidade">Política de Privacidade</a>
+        </footer>
       </main>
       {/* Contato da filial (RN63), também com o panfleto em exibição (D8). */}
       {whatsapp && codigo !== null && <BotaoWhatsapp whatsapp={whatsapp} codigo={codigo} origem={origem} />}
