@@ -230,6 +230,62 @@ img {
   height: 30px;
 }
 
+/* Botões das lojas de aplicativos (RN69): colunas iguais; 420 px no total, um só botão até 210 px */
+.lojas-app {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  max-width: calc(420px + 2 * var(--gutter));
+  margin: 16px auto 0;
+  padding-inline: var(--gutter);
+}
+
+.lojas-app__botao {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 210px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-cor);
+  text-decoration: none;
+}
+
+/* 320 px: "Google Play" cabe em uma linha com os dois botões lado a lado */
+@media (max-width: 340px) {
+  .lojas-app__botao {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}
+
+.lojas-app__icone {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.lojas-app__chamada,
+.lojas-app__nome {
+  display: block;
+}
+
+.lojas-app__chamada {
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.lojas-app__nome {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
 /* Página montada (AppPreviaCategoria) */
 .categoria {
   padding-top: 20px;

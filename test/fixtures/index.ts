@@ -2,6 +2,7 @@ import type { PaginaPublica } from '../../src/api/tipos';
 import bannerDescricao from './pagina-banner-descricao.json';
 import bannerFoto from './pagina-banner-foto.json';
 import estrutura from './pagina-estrutura.json';
+import lojasApp from './pagina-lojas-app.json';
 import panfletoImagem from './pagina-panfleto-imagem.json';
 import panfletoPdf from './pagina-panfleto-pdf.json';
 import semNomeCategoria from './pagina-sem-nome-categoria.json';
@@ -19,6 +20,7 @@ export const paginaBannerFoto = () => copia(bannerFoto);
 export const paginaBannerDescricao = () => copia(bannerDescricao);
 export const paginaSemNomeCategoria = () => copia(semNomeCategoria);
 export const paginaWhatsapp = () => copia(whatsapp);
+export const paginaLojasApp = () => copia(lojasApp);
 
 export function respostaJson(dados: unknown, status = 200): Response {
   return new Response(JSON.stringify(dados), {

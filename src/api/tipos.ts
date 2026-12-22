@@ -1,16 +1,24 @@
 /**
  * Contrato de GET /v1/publico/filiais/:codigo (plano_pagina_publica/plano.md §4.1),
- * com `aparencia` de plano_pagina_publica_melhorias/plano.md §4.5.
+ * com `aparencia` de plano_pagina_publica_melhorias/plano.md §4.5
+ * e `lojista.lojasApp` de plano_lojas_app/api.md §3.3.
  */
 
 /** Data sem hora, "AAAA-MM-DD". */
 export type DataISO = string;
+
+export type LojaApp = 'android' | 'ios';
+
+/** Links do aplicativo do lojista (RN69): cada chave só vem com a loja liberada e com link. */
+export type LojasAppPublicas = Partial<Record<LojaApp, string>>;
 
 export interface LojistaPublico {
   nome: string;
   logoUrl: string | null;
   corPrimaria: string | null;
   corSecundaria: string | null;
+  /** Ausente quando não há nenhuma loja a mostrar. */
+  lojasApp?: LojasAppPublicas;
 }
 
 export interface EnderecoPublico {

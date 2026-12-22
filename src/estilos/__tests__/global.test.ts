@@ -23,6 +23,7 @@ const MAPEAMENTO: [string, string, string][] = [
   ['.cartao-produto__preco', 'color', '--cor-primaria'],
   ['.botao', 'background', '--cor-primaria'],
   ['.panfleto__abrir', 'background', '--cor-primaria'],
+  ['.lojas-app__botao', 'background', '--cor-primaria'],
   [':focus-visible', 'outline', '--cor-primaria'],
   ['.categoria__nome', 'border-left', '--cor-secundaria'],
   ['.cartao-produto__selo', 'background', '--cor-secundaria'],
@@ -50,6 +51,7 @@ const MAPEAMENTO: [string, string, string][] = [
   ['.cartao-produto__selo', 'color', '--cor-sobre-cor'],
   ['.botao', 'color', '--cor-sobre-cor'],
   ['.panfleto__abrir', 'color', '--cor-sobre-cor'],
+  ['.lojas-app__botao', 'color', '--cor-sobre-cor'],
   ['.banner', 'background', '--cor-fundo-banner'],
   ['.categoria__nome', 'color', '--cor-categoria'],
 ];
