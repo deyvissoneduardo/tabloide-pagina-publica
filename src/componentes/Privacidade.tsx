@@ -130,6 +130,12 @@ export default function Privacidade() {
           Ao abrir o WhatsApp, você sai do Tabloide Digital e passa a valer a política de privacidade do
           WhatsApp (Meta).
         </p>
+        <p>
+          <strong>Aplicativo da loja</strong>: quando o lojista informa, a página mostra botões para o
+          aplicativo dele na Google Play e na App Store. Ao tocar, contamos só quantos cliques houve por
+          filial, loja, data e hora, sem nenhum dado seu. Ao abrir a loja, você sai do Tabloide Digital e
+          passa a valer a política de privacidade do Google ou da Apple.
+        </p>
 
         <h3>3.3. Registros técnicos de acesso</h3>
         <p>
@@ -200,7 +206,10 @@ export default function Privacidade() {
                 </td>
               </tr>
               <tr>
-                <td>Mostrar ao lojista o painel de acessos e de cliques no WhatsApp das suas filiais</td>
+                <td>
+                  Mostrar ao lojista o painel de acessos e de cliques no WhatsApp e nas lojas de aplicativos
+                  das suas filiais
+                </td>
                 <td>Contagem agregada, sem dado pessoal</td>
                 <td>Não se aplica (não há dado pessoal)</td>
               </tr>
@@ -281,8 +290,8 @@ export default function Privacidade() {
             <strong>Cópias de segurança (backup)</strong>: até 30 dias;
           </li>
           <li>
-            <strong>Contagem de acessos e de cliques no WhatsApp</strong>: sem prazo, por não conter dado
-            pessoal.
+            <strong>Contagem de acessos e de cliques no WhatsApp e nas lojas de aplicativos</strong>: sem
+            prazo, por não conter dado pessoal.
           </li>
         </ul>
       </Secao>
