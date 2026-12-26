@@ -8,11 +8,12 @@ const NAO_ENCONTRADA: EstadoPagina = { tipo: 'nao-encontrada' };
 
 /**
  * Exatamente 1 chamada por carregamento (+1 por "Tentar de novo"): cada chamada conta um acesso (RN50).
- * `origem` é fixa durante o carregamento (lida uma vez no App) e não dispara nova busca.
+ * `origem` e `link` são fixos durante o carregamento (lidos uma vez no App) e não disparam nova busca.
  */
 export function usePagina(
   codigo: string | null,
   origem?: Origem,
+  link?: string | null,
 ): { estado: EstadoPagina; tentarDeNovo: () => void } {
   const [tentativa, setTentativa] = useState(0);
   const [resultado, setResultado] = useState<{ chave: string; estado: EstadoPagina } | null>(null);
@@ -21,11 +22,11 @@ export function usePagina(
   useEffect(() => {
     if (codigo === null) return;
     const controle = new AbortController();
-    void buscarPagina(codigo, controle.signal, origem).then((estado) => {
+    void buscarPagina(codigo, controle.signal, origem, link).then((estado) => {
       if (!controle.signal.aborted) setResultado({ chave, estado });
     });
     return () => controle.abort();
-  }, [codigo, chave, origem]);
+  }, [codigo, chave, origem, link]);
 
   const tentarDeNovo = useCallback(() => setTentativa((n) => n + 1), []);
 

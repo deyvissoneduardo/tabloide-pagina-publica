@@ -117,8 +117,8 @@ export default function Privacidade() {
         </p>
         <p>
           Para mostrar ao lojista quantas vezes a página da filial foi aberta, registramos apenas uma{' '}
-          <strong>contagem</strong> por filial, data e hora. Essa contagem não identifica ninguém e não é um
-          dado pessoal.
+          <strong>contagem</strong> por filial, data e hora e, quando o acesso vem do link de um produto ou
+          categoria, também por link. Essa contagem não identifica ninguém e não é um dado pessoal.
         </p>
         <p>
           <strong>Contato da loja</strong>: quando a filial tem WhatsApp, a página mostra um botão com o número

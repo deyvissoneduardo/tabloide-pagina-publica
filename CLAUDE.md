@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Visão do Projeto
-Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre `/f/<codigo>` e vê o panfleto (imagem/PDF) ou a página montada do lojista. Otimiza carregamento no celular (orçamento de bundle) e privacidade. Contrato da API: `../plano_pagina_publica/plano.md` §4 + `../docs/plano_pagina_publica_melhorias/plano.md` §4 (`aparencia`) + `../docs/plano_lojas_app/api.md` §3 (`lojista.lojasApp`; fora deste repo).
+Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre `/f/<codigo>` e vê o panfleto (imagem/PDF) ou a página montada do lojista. `/f/<codigo>/<link>` abre só um produto ou uma categoria (RN74). Otimiza carregamento no celular (orçamento de bundle) e privacidade. Contrato da API: `../plano_pagina_publica/plano.md` §4 + `../docs/plano_pagina_publica_melhorias/plano.md` §4 (`aparencia`) + `../docs/plano_lojas_app/api.md` §3 (`lojista.lojasApp`) + `../docs/plano_links_qrcode/api.md` §3.5 (`link`; fora deste repo).
 
 ## Stack
 - React 18.3.1 + TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) + Vite 8; SPA estática, sem SSR. Node ≥ 22 (`.nvmrc`), npm (`package-lock.json`).
@@ -27,6 +27,8 @@ Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre
 - NÃO reordenar, filtrar nem reaplicar a regra `sePanfleto` no cliente: a ordem de categorias/produtos é a do JSON e a exibição decide só por `panfleto != null`; o topo decide só por `aparencia.banner != null` (banner × cabeçalho).
 - A filial (nome/endereço) NÃO aparece no corpo da página (U9); `filial.nome` só no `document.title`. Exceção: o botão de WhatsApp (RN63) expõe número e mensagem, nunca nome nem endereço.
 - Botões das lojas de aplicativos (RN69): um por chave de `lojista.lojasApp`, abaixo do topo, em qualquer aparelho. A API já aplicou a liberação; o cliente só confere o formato do link, e um link ruim esconde só aquele botão.
+- Link de produto ou categoria (RN74–RN76): `?link=<codigo>` vai no mesmo GET, e a resposta é a página completa mais `link`. `disponivel: true` → `ItemDoLink` + `BotaoVerTodas`; `false` → `AvisoIndisponivel` acima da página normal; ausente ou mal formado (`src/api/ler-link.ts`) → página normal, sem aviso. NÃO incluir `link` em `ehPaginaPublica`.
+- "Ver todas as ofertas" usa `pushState`/`popstate` (`src/hooks/use-ver-todas.ts`), **sem** nova chamada. A rota é lida uma vez por carregamento: NÃO derivar a busca de `window.location` a cada render. Só recarrega quando o voltar leva a um link que a resposta atual não trouxe.
 - NÃO importar `pdfjs-dist` fora do chunk lazy de `PanfletoPdf`; o build falha se ele entrar no bundle inicial.
 - NÃO usar analytics de terceiros, cookies, `localStorage`/`sessionStorage`, nem colocar segredo em `VITE_*` (vai embutido no bundle). A **contagem de acessos é feita na API** a cada `GET /publico/filiais/:codigo` (RN50): por isso cada carregamento faz **exatamente 1** chamada. NÃO adicionar refetch, polling, prefetch nem chamadas extras a esse endpoint.
 - `?origem=painel` (lojista abrindo pelo painel; o acesso não conta): lido uma vez em `src/origem.ts`, repassado à API como query string (header dispararia preflight) e limpo da barra de endereço com `replaceState`.
@@ -46,7 +48,7 @@ Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre
 - Dados da API vêm de `test/fixtures/` (atualize o fixture, não monte JSON solto); `fetch` via `vi.stubGlobal`; pdf.js é mockado.
 
 ## Safe-Change Rules
-- NÃO mudar a rota `/f/:codigo` nem `CODIGO_PUBLICO_REGEX` (`src/rota.ts`): espelham a API e os QR Codes impressos.
+- NÃO mudar a rota `/f/:codigo` nem `CODIGO_PUBLICO_REGEX` (`src/rota.ts`): espelham a API e os QR Codes impressos. Vale também para `/f/:codigo/:link`, com o mesmo regex nos dois códigos.
 - `vercel.json` (rewrites, cache, CSP) e o orçamento em `scripts/verificar-bundle.mjs`: confirme antes de alterar.
 - Mudança no número de chamadas a `/publico/filiais/:codigo` por carregamento → confirme antes (afeta o painel de acessos do lojista; protegido em `src/__tests__/App.test.tsx`).
 

@@ -286,6 +286,44 @@ img {
   line-height: 20px;
 }
 
+/* Tela do link de um produto ou categoria (RN74): foco programático na troca de tela, sem contorno */
+.conteudo:focus {
+  outline: none;
+}
+
+.item-link__produto {
+  max-width: calc(360px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 20px var(--gutter) 0;
+}
+
+.ver-todas {
+  display: block;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 360px;
+  min-height: 48px;
+  margin: 20px auto 0;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-cor);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Item do link fora do ar (RN75) */
+.aviso-indisponivel {
+  margin: 16px var(--gutter) 0;
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-weight: 600;
+  text-align: center;
+}
+
 /* Página montada (AppPreviaCategoria) */
 .categoria {
   padding-top: 20px;
