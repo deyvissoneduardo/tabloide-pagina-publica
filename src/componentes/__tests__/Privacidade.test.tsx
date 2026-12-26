@@ -28,11 +28,9 @@ describe('Funcionalidade: Política de Privacidade (LGPD)', () => {
     );
   });
 
-  it('Cenário: Dado campos não preenchidos, então aparecem destacados como pendência', () => {
+  it('Cenário: Dado a política publicada, então nenhum campo ficou pendente de preenchimento', () => {
     const { container } = render(<Privacidade />);
-    const pendentes = container.querySelectorAll('mark.dl-pendente');
-    expect(pendentes.length).toBeGreaterThan(0);
-    for (const marca of pendentes) expect(ehPendente(marca.textContent ?? '')).toBe(true);
+    expect(container.querySelectorAll('mark.dl-pendente')).toHaveLength(0);
   });
 });
 

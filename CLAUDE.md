@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Visão do Projeto
-Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre `/f/<codigo>` e vê o panfleto (imagem/PDF) ou a página montada do lojista. Otimiza carregamento no celular (orçamento de bundle) e privacidade. Contrato da API: `../plano_pagina_publica/plano.md` §4 + `../docs/plano_pagina_publica_melhorias/plano.md` §4 (`aparencia`; fora deste repo).
+Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre `/f/<codigo>` e vê o panfleto (imagem/PDF) ou a página montada do lojista. Otimiza carregamento no celular (orçamento de bundle) e privacidade. Contrato da API: `../plano_pagina_publica/plano.md` §4 + `../docs/plano_pagina_publica_melhorias/plano.md` §4 (`aparencia`) + `../docs/plano_lojas_app/api.md` §3 (`lojista.lojasApp`; fora deste repo).
 
 ## Stack
 - React 18.3.1 + TypeScript 6 (`strict`, `noUncheckedIndexedAccess`) + Vite 8; SPA estática, sem SSR. Node ≥ 22 (`.nvmrc`), npm (`package-lock.json`).
@@ -26,9 +26,11 @@ Página pública do Tabloide Digital: o consumidor lê o QR Code da filial, abre
 - Named exports. Exceções: `App.tsx` e componentes carregados com `lazy()` (hoje `PanfletoPdf.tsx`).
 - NÃO reordenar, filtrar nem reaplicar a regra `sePanfleto` no cliente: a ordem de categorias/produtos é a do JSON e a exibição decide só por `panfleto != null`; o topo decide só por `aparencia.banner != null` (banner × cabeçalho).
 - A filial (nome/endereço) NÃO aparece no corpo da página (U9); `filial.nome` só no `document.title`. Exceção: o botão de WhatsApp (RN63) expõe número e mensagem, nunca nome nem endereço.
+- Botões das lojas de aplicativos (RN69): um por chave de `lojista.lojasApp`, abaixo do topo, em qualquer aparelho. A API já aplicou a liberação; o cliente só confere o formato do link, e um link ruim esconde só aquele botão.
 - NÃO importar `pdfjs-dist` fora do chunk lazy de `PanfletoPdf`; o build falha se ele entrar no bundle inicial.
 - NÃO usar analytics de terceiros, cookies, `localStorage`/`sessionStorage`, nem colocar segredo em `VITE_*` (vai embutido no bundle). A **contagem de acessos é feita na API** a cada `GET /publico/filiais/:codigo` (RN50): por isso cada carregamento faz **exatamente 1** chamada. NÃO adicionar refetch, polling, prefetch nem chamadas extras a esse endpoint.
 - `?origem=painel` (lojista abrindo pelo painel; o acesso não conta): lido uma vez em `src/origem.ts`, repassado à API como query string (header dispararia preflight) e limpo da barra de endereço com `replaceState`.
+- Cliques (WhatsApp e lojas) são POSTs à parte, sempre por `src/api/enviar-clique.ts` (sem corpo, nunca lança).
 - `fetch` só em `src/api/`; estados de erro seguem `ResultadoPagina` (`nao-encontrada` só para 404; o resto é `sem-conexao`).
 
 ## Onde coisas novas vão

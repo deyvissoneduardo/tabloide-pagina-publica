@@ -3,6 +3,7 @@ import type { PaginaPublica } from './api/tipos';
 import { AreaPanfleto } from './componentes/AreaPanfleto';
 import { Banner } from './componentes/Banner';
 import { BotaoWhatsapp, ehWhatsappValido } from './componentes/BotaoWhatsapp';
+import { BotoesLojasApp } from './componentes/BotoesLojasApp';
 import { Cabecalho } from './componentes/Cabecalho';
 import { Esqueleto } from './componentes/Esqueleto';
 import { NaoEncontrada } from './componentes/NaoEncontrada';
@@ -26,7 +27,7 @@ interface PropsPagina {
   pagina: PaginaPublica;
   /** Nunca null aqui: sem código válido o estado é 'nao-encontrada' (usePagina). */
   codigo: string | null;
-  /** Repassada ao clique do WhatsApp: o do lojista vindo do painel não conta (RN64/RN50). */
+  /** Repassada aos cliques (WhatsApp e lojas): os do lojista vindo do painel não contam (RN64/RN70/RN50). */
   origem: Origem | undefined;
 }
 
@@ -50,6 +51,8 @@ function Pagina({ pagina, codigo, origem }: PropsPagina) {
         <Cabecalho lojista={lojista} />
       )}
       <main className={whatsapp ? 'conteudo conteudo--com-whatsapp' : 'conteudo'}>
+        {/* Aplicativo do lojista (RN69), também com o panfleto em exibição (RN44). */}
+        {codigo !== null && <BotoesLojasApp lojasApp={lojista.lojasApp} codigo={codigo} origem={origem} />}
         {/* A API já aplicou a regra de exibição (plano §4.8, T2): decide só por panfleto != null. */}
         {panfleto === null ? (
           <PaginaMontada

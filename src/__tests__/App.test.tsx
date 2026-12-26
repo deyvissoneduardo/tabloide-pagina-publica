@@ -1,7 +1,16 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { paginaEstrutura, paginaPanfletoImagem, paginaWhatsapp, respostaJson } from '../../test/fixtures';
+import {
+  paginaBannerFoto,
+  paginaEstrutura,
+  paginaLojasApp,
+  paginaPanfletoImagem,
+  paginaPanfletoPdf,
+  paginaVazia,
+  paginaWhatsapp,
+  respostaJson,
+} from '../../test/fixtures';
 import App from '../App';
 
 function abrir(caminho: string) {
@@ -235,5 +244,54 @@ describe('Funcionalidade: Botão de WhatsApp na página da filial (RN63, RN64)',
     await screen.findByRole('heading', { level: 1, name: 'Mercado Bom Preço' });
     expect(container.querySelector('a[href^="https://wa.me"]')).toBeNull();
     expect(container.querySelector('main')).not.toHaveClass('conteudo--com-whatsapp');
+  });
+});
+
+describe('Funcionalidade: Botões das lojas de aplicativos na página da filial (RN69, RN70)', () => {
+  let fetchFalso: ReturnType<typeof vi.fn>;
+  let beacon: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    fetchFalso = vi.fn();
+    vi.stubGlobal('fetch', fetchFalso);
+    beacon = vi.fn().mockReturnValue(true);
+    Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'sendBeacon');
+  });
+
+  it.each([
+    ['cabeçalho', paginaEstrutura],
+    ['banner', paginaBannerFoto],
+    ['panfleto em imagem (RN44)', paginaPanfletoImagem],
+    ['panfleto em PDF (RN44)', paginaPanfletoPdf],
+    ['página sem ofertas', paginaVazia],
+  ])('Cenário: Dado %s, então os botões são o primeiro item do conteúdo', async (_caso, montar) => {
+    const pagina = montar();
+    pagina.lojista.lojasApp = paginaLojasApp().lojista.lojasApp;
+    fetchFalso.mockResolvedValue(respostaJson(pagina));
+    const { container } = abrir('/f/k7Qm2xPa');
+    const link = await screen.findByRole('link', { name: 'Baixar no Google Play' });
+    expect(container.querySelector('main')?.firstElementChild).toContainElement(link);
+    expect(screen.getByRole('link', { name: 'Baixar na App Store' })).toBeInTheDocument();
+  });
+
+  it('Cenário: Dado lojista sem lojasApp, então nenhum espaço reservado', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaEstrutura()));
+    const { container } = abrir('/f/k7Qm2xPa');
+    await screen.findByRole('heading', { level: 1, name: 'Mercado Bom Preço' });
+    expect(container.querySelector('.lojas-app')).toBeNull();
+  });
+
+  it('Cenário: Dado "?origem=painel", quando toco no botão, então 1 beacon da loja com a origem e 1 só GET (RN50)', async () => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaLojasApp()));
+    abrir('/f/k7Qm2xPa?origem=painel');
+    await userEvent.click(await screen.findByRole('link', { name: 'Baixar na App Store' }));
+    expect(beacon).toHaveBeenCalledExactlyOnceWith(
+      `${import.meta.env.VITE_API_URL}/publico/filiais/k7Qm2xPa/cliques-loja-app/ios?origem=painel`,
+    );
+    expect(fetchFalso).toHaveBeenCalledTimes(1);
   });
 });
