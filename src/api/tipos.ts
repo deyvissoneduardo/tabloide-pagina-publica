@@ -1,7 +1,7 @@
 /**
  * Contrato de GET /v1/publico/filiais/:codigo (plano_pagina_publica/plano.md §4.1),
  * com `aparencia` de plano_pagina_publica_melhorias/plano.md §4.5
- * e `lojista.lojasApp` de plano_lojas_app/api.md §3.3.
+ * `lojista.lojasApp` de plano_lojas_app/api.md §3.3 e `link` de plano_links_qrcode/api.md §3.5.
  */
 
 /** Data sem hora, "AAAA-MM-DD". */
@@ -104,6 +104,17 @@ export interface AparenciaPublica {
   banner: BannerPublico | null;
 }
 
+export type TipoLink = 'PRODUTO' | 'CATEGORIA';
+
+/** O item do link aberto (RN74). Fora do ar (RN75), a API não diz o motivo nem o nome. */
+export type LinkPublico =
+  | {
+      tipo: TipoLink;
+      disponivel: true;
+      /** PRODUTO: 1 categoria com 1 produto. */ categorias: CategoriaPublica[];
+    }
+  | { tipo: TipoLink; disponivel: false };
+
 export interface PaginaPublica {
   /** corPrimaria/corSecundaria seguem no JSON (T4), mas a página usa `aparencia.cores`. */
   lojista: LojistaPublico;
@@ -115,4 +126,6 @@ export interface PaginaPublica {
   aparencia: AparenciaPublica;
   hoje: DataISO;
   geradoEm?: string;
+  /** Só com `?link` de um link ligado desta filial. Ler sempre com `lerLink`, que confere o formato. */
+  link?: LinkPublico;
 }

@@ -90,6 +90,17 @@ describe('Funcionalidade: Busca da página pública', () => {
     );
   });
 
+  it.each([
+    [undefined, '?link=Zx9Rt4Wb'],
+    ['painel' as const, '?link=Zx9Rt4Wb&origem=painel'],
+  ])('Cenário: Dado link e origem %s, então a URL termina em %s (RN74)', async (origem, consulta) => {
+    fetchFalso.mockResolvedValue(respostaJson(paginaEstrutura()));
+    await buscarPagina('k7Qm2xPa', undefined, origem, 'Zx9Rt4Wb');
+    expect(fetchFalso.mock.calls[0]?.[0]).toBe(
+      `${import.meta.env.VITE_API_URL}/publico/filiais/k7Qm2xPa${consulta}`,
+    );
+  });
+
   it('Cenário: Dado sinal externo abortado, então sem-conexao', async () => {
     const controle = new AbortController();
     fetchFalso.mockImplementation((_url: string, init: RequestInit) =>

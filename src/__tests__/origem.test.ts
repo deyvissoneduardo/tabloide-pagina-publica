@@ -34,6 +34,12 @@ describe('Funcionalidade: Limpeza da origem na barra de endereço (RN50)', () =>
     expect(`${window.location.pathname}${window.location.search}`).toBe('/f/k7Qm2xPa');
   });
 
+  it('Cenário: Dado o endereço com dois códigos, quando limpo, então preserva os dois (RN74)', () => {
+    window.history.replaceState(null, '', '/f/k7Qm2xPa/Zx9Rt4Wb?origem=painel');
+    limparOrigemDaUrl();
+    expect(`${window.location.pathname}${window.location.search}`).toBe('/f/k7Qm2xPa/Zx9Rt4Wb');
+  });
+
   it('Cenário: Dado URL sem o parâmetro, quando limpo, então não mexe no histórico', () => {
     window.history.replaceState(null, '', '/f/k7Qm2xPa?x=1');
     const substituir = vi.spyOn(window.history, 'replaceState');

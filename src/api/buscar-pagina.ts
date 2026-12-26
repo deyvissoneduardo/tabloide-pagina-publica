@@ -38,13 +38,18 @@ function combinarSinais(sinal: AbortSignal | undefined): AbortSignal {
  * ETag/304 e stale-while-revalidate ficam com o cache HTTP do navegador.
  * Cada chamada conta um acesso na API (RN50); `origem: 'painel'` vai como query string
  * (header customizado dispararia preflight de CORS).
+ * `link` (RN74) vai na mesma chamada: a resposta é a página completa mais o item.
  */
 export async function buscarPagina(
   codigo: string,
   sinal?: AbortSignal,
   origem?: Origem,
+  link?: string | null,
 ): Promise<ResultadoPagina> {
-  const consulta = origem ? `?origem=${origem}` : '';
+  const parametros = new URLSearchParams();
+  if (link) parametros.set('link', link);
+  if (origem) parametros.set('origem', origem);
+  const consulta = link || origem ? `?${parametros}` : '';
   try {
     const resposta = await fetch(`${import.meta.env.VITE_API_URL}/publico/filiais/${codigo}${consulta}`, {
       signal: combinarSinais(sinal),
